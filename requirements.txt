@@ -1,0 +1,32 @@
+# Guberna Feedback Digester V2 - Dependencies
+# Python 3.11+ required
+
+# Core Framework
+streamlit>=1.28.0
+
+# Data Processing
+pandas>=2.1.0
+openpyxl>=3.1.2          # Excel read/write support
+xlrd>=2.0.1              # Legacy Excel format support (.xls)
+
+# Visualization
+plotly>=5.17.0
+kaleido>=0.2.1           # PNG export from Plotly charts
+
+# Image Processing
+Pillow>=10.1.0           # Watermark on PNG exports, image manipulation
+
+# Utilities
+python-dateutil>=2.8.2   # Date parsing and manipulation
+
+# Testing (Development)
+pytest>=7.4.0
+pytest-cov>=4.1.0        # Code coverage reports
+
+# Code Quality (Development)
+black>=23.0.0            # Code formatting
+flake8>=6.1.0            # Linting
+mypy>=1.5.0              # Type checking
+
+# Database
+# SQLite is built into Python 3.11+, no separate package needed
