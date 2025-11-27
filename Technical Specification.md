@@ -219,9 +219,14 @@ CREATE TABLE question_matches (
 3. Detect question types:
    - Rating: numeric 1-5, 1-10
    - Yes/No: boolean or "Yes"/"No" values
-   - Likert: predefined categories
-   - Text: string values
-   - NPS: numeric 0-10
+   - Likert: predefined categories (5-point scale)
+   - Text: string values (short/long)
+   - NPS: numeric 0-10 with keyword detection
+   - Multi-Select: semicolon-separated values
+   - Date: multiple date formats
+   - Choice: categorical with limited options
+   - Metadata: system columns (completion time, language)
+   - Participant Metadata: respondent info (name, email, company, phone, language)
 4. Parse speaker names from question text:
    - Pattern: "Session Title (Speaker Name)"
    - Extract via regex
@@ -531,8 +536,10 @@ guberna-feedback-digester-v2/
 
 ### Functional
 - ✅ Upload and parse Microsoft Forms exports successfully
-- ✅ Auto-detect all 12 question types with >90% accuracy
+- ✅ Auto-detect all 11 question types with >90% accuracy (including participant_metadata)
 - ✅ Parse speaker names with manual correction capability
+- ✅ Multi-language support (Dutch/French/English) for metadata detection
+- ✅ Manual speaker tagging UI for questions without auto-detected speakers
 - ✅ Generate accurate charts matching design specifications
 - ✅ Export clean Excel reports
 
@@ -590,8 +597,10 @@ guberna-feedback-digester-v2/
 
 **Before Showing to Others:**
 - [ ] Upload real Microsoft Forms export
-- [ ] All question types detected correctly (rating, text, yes/no, likert, multi-select)
+- [ ] All question types detected correctly (rating, text, yes/no, likert, multi-select, participant_metadata)
+- [ ] Participant metadata (name, email, company) filtered from questions table
 - [ ] Speaker names parsed correctly from "(Name & Name)" pattern
+- [ ] Manual speaker tagging works for all questions
 - [ ] Multiple speakers split into separate records
 - [ ] Charts match GUBERNA brand design (colors, fonts)
 - [ ] Excel export opens without errors
